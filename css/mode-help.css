@@ -12,19 +12,19 @@ body.modal-open {
 .mode-choice .mode-card {
   width: 100%;
   height: 100%;
-  padding-right: 34px;
+  padding-right: 48px;
 }
 
 .mode-info {
   position: absolute;
-  top: 5px;
-  right: 5px;
+  top: 4px;
+  right: 4px;
   z-index: 2;
   display: grid;
-  width: 34px;
-  min-width: 34px;
-  height: 34px;
-  min-height: 34px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
   place-items: center;
   padding: 0;
   border: 2px solid #8bb8df;
@@ -101,7 +101,7 @@ body.modal-open {
   font-size: clamp(25px, 4vh, 38px);
 }
 
-.mode-help-dialog > p {
+.mode-help-dialog>p {
   max-width: 540px;
   margin: 0 auto 14px;
   color: #3e526a;
@@ -152,14 +152,14 @@ body.modal-open {
 
 @media (max-width: 430px) {
   .mode-choice .mode-card {
-    padding-right: 31px;
+    padding-right: 48px;
   }
 
   .mode-info {
-    width: 31px;
-    min-width: 31px;
-    height: 31px;
-    min-height: 31px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
     font-size: 19px;
   }
 
