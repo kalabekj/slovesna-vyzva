@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>Slovesná výzva 4.5a · verze 2.4.1</title>
+    <link href="css/base.css" rel="stylesheet" />
+    <link href="css/tournament.css" rel="stylesheet" />
+    <link href="css/arena.css" rel="stylesheet" />
+    <link href="css/evaluation-modal.css" rel="stylesheet" />
+    <link href="css/v24.css" rel="stylesheet" />
+    <link href="css/mode-help.css" rel="stylesheet" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img alt="Logo ZŠ Hodonín U Červených domků" id="logo" src="assets/logo.png" />
+        <div>
+          <h1>🌟 Slovesná výzva 4.5a!</h1>
+          <div>Irregular Verbs Arena · ZŠ Hodonín, U Červených domků</div>
+        </div>
+      </header>
+      <div aria-live="polite" class="sr-only" id="activeTeamAnnouncer"></div>
+      <section class="screen" id="setupScreen">
+        <div class="panel setup-panel">
+          <div class="setup-scroll">
+            <div class="setup-section mode-choice-section">
+              <h2><span class="step-number">1</span> Vyber herní režim</h2>
+              <div aria-label="Herní režim" class="mode-picker" role="group">
+                <div class="mode-choice">
+                  <button aria-pressed="true" class="mode-card active" data-mode="classic" type="button">
+                    <span class="mode-icon" aria-hidden="true">🏆</span><span>Týmová soutěž</span>
+                  </button>
+                  <button aria-controls="modeHelpOverlay" aria-haspopup="dialog" aria-label="Informace o režimu Týmová soutěž" class="mode-info" data-mode-info="classic" title="Informace o režimu" type="button">ⓘ</button>
+                </div>
+                <div class="mode-choice">
+                  <button aria-pressed="false" class="mode-card" data-mode="memory" type="button">
+                    <span class="mode-icon" aria-hidden="true">🃏</span><span>Slovesné pexeso</span>
+                  </button>
+                  <button aria-controls="modeHelpOverlay" aria-haspopup="dialog" aria-label="Informace o režimu Slovesné pexeso" class="mode-info" data-mode-info="memory" title="Informace o režimu" type="button">ⓘ</button>
+                </div>
+                <div class="mode-choice">
+                  <button aria-pressed="false" class="mode-card" data-mode="speed" type="button">
+                    <span class="mode-icon" aria-hidden="true">⚡</span><span>Rychlovka</span>
+                  </button>
+                  <button aria-controls="modeHelpOverlay" aria-haspopup="dialog" aria-label="Informace o režimu Rychlovka" class="mode-info" data-mode-info="speed" title="Informace o režimu" type="button">ⓘ</button>
+                </div>
+                <div class="mode-choice">
+                  <button aria-pressed="false" class="mode-card" data-mode="tournament" type="button">
+                    <span class="mode-icon" aria-hidden="true">🏅</span><span>Slovesný turnaj</span>
+                  </button>
+                  <button aria-controls="modeHelpOverlay" aria-haspopup="dialog" aria-label="Informace o režimu Slovesný turnaj" class="mode-info" data-mode-info="tournament" title="Informace o režimu" type="button">ⓘ</button>
+                </div>
+                <div class="mode-choice">
+                  <button aria-pressed="false" class="mode-card arena-mode-card" data-mode="arena" type="button">
+                    <span class="mode-icon" aria-hidden="true">⚔️</span><span>Slovesná aréna</span>
+                  </button>
+                  <button aria-controls="modeHelpOverlay" aria-haspopup="dialog" aria-label="Informace o režimu Slovesná aréna" class="mode-info" data-mode-info="arena" title="Informace o režimu" type="button">ⓘ</button>
+                </div>
+              </div>
+              <p class="mode-help" id="modeHelp">💡 Vysvětlení hry otevřeš ikonou ⓘ.</p>
+            </div>
+
+            <div class="mode-settings" aria-label="Nastavení vybraného režimu">
+              <label hidden id="memoryRulesLabel">Pravidla pexesa
+                <select id="memoryRules"><option selected value="fair">⚖️ Spravedlivé</option><option value="classic">🃏 Klasické</option></select>
+              </label>
+              <label hidden id="memoryPairsLabel">Počet dvojic
+                <select id="memoryPairs"><option selected value="6">6 dvojic</option><option value="8">8 dvojic</option><option value="12">12 dvojic</option></select>
+              </label>
+              <label hidden id="speedTimeLabel">Čas na tým
+                <select id="speedTime"><option value="30">30 sekund</option><option selected value="60">60 sekund</option><option value="90">90 sekund</option></select>
+              </label>
+              <label hidden id="tournamentRoundsLabel">Počet kol
+                <select id="tournamentRounds"><option value="5">5 kol</option><option selected value="10">10 kol</option><option value="15">15 kol</option><option value="20">20 kol</option></select>
+              </label>
+              <label hidden id="tournamentTimeLabel">Čas na otázku
+                <select id="tournamentTime"><option value="10">10 sekund</option><option value="15">15 sekund</option><option selected value="20">20 sekund</option><option value="30">30 sekund</option><option value="0">Bez limitu</option></select>
+              </label>
+            </div>
+
+            <div class="shared-settings setup-section team-setup-section">
+              <h2><span class="step-number">2</span> Připrav týmy</h2>
+              <div class="setup setup-core">
+                <label>Počet týmů
+                  <select id="teamCount"><option value="1">1 tým</option><option selected value="2">2 týmy</option><option value="3">3 týmy</option><option value="4">4 týmy</option></select>
+                </label>
+                <label>Název týmu 1<input id="name0" maxlength="24" value="Nepravidelní ninjové" /></label>
+                <label>Název týmu 2<input id="name1" maxlength="24" value="Past Simple Piráti" /></label>
+                <label class="extraTeam" hidden id="teamName2">Název týmu 3<input id="name2" maxlength="24" value="Participle Příšerky" /></label>
+                <label class="extraTeam" hidden id="teamName3">Název týmu 4<input id="name3" maxlength="24" value="Slovesní mimozemšťani" /></label>
+                <label class="classic-only">Počet otázek celkem
+                  <input id="rounds" max="200" min="2" step="2" type="number" value="20" />
+                  <small id="roundHint">Počet otázek musí být dělitelný počtem týmů.</small>
+                </label>
+              </div>
+
+              <details class="advanced-settings" id="advancedSettings">
+                <summary><strong>⚙️ Další nastavení</strong><span>výslovnost, obtížnost, bonusy a čas</span></summary>
+                <div class="setup advanced-grid">
+                  <label>Výslovnost po vyhodnocení
+                    <select id="pronunciationSetting"><option selected value="on">Zapnutá</option><option value="off">Vypnutá</option></select>
+                  </label>
+                  <label>Rychlost výslovnosti
+                    <select id="pronunciationSpeed"><option value="0.8">Pomalu</option><option selected value="1">Normálně</option><option value="1.2">Rychle</option></select>
+                  </label>
+                  <label>Chytré opakování
+                    <select id="smartReview"><option selected value="on">Zapnuté</option><option value="off">Vypnuté</option></select>
+                    <small>Chybná slovesa se vracejí v dalších otázkách stejného týmu.</small>
+                  </label>
+                  <label>Obtížnost
+                    <select id="difficulty"><option value="easy">Lehká</option><option selected value="normal">Střední</option><option value="hard">Těžká</option></select>
+                  </label>
+                  <label>Zvuky
+                    <select id="sound"><option selected value="on">Zapnuté</option><option value="off">Vypnuté</option></select>
+                  </label>
+                  <label>Bonusy
+                    <select id="bonuses"><option selected value="on">Zapnuté</option><option value="off">Vypnuté</option></select>
+                  </label>
+                  <label id="bonusModeLabel">Režim bonusů
+                    <select id="bonusMode"><option value="fair">⚖️ Spravedlivé</option><option selected value="random">🎲 Náhodné</option></select>
+                    <small>Spravedlivé: stejná odměna v kole. Náhodné: každý tým losuje vlastní.</small>
+                  </label>
+                  <label>Čas na otázku
+                    <select id="seconds"><option value="0">Bez limitu</option><option value="15">15 sekund</option><option selected value="30">30 sekund</option><option value="45">45 sekund</option><option value="60">60 sekund</option><option value="90">90 sekund</option><option value="120">120 sekund</option></select>
+                  </label>
+                </div>
+              </details>
+            </div>
+          </div>
+          <div class="actions setup-actions">
+            <button class="primary" id="start" type="button">▶ Spustit hru</button>
+          </div>
+        </div>
+      </section>
+      <section class="screen" hidden="" id="modeScreen">
+        <div class="actions">
+          <button class="secondary" id="modeBack" type="button">⚙️ Nastavení</button>
+          <button class="secondary" id="modeRestart" type="button">🔄 Nová hra</button>
+        </div>
+        <div class="scores" id="modeScores"></div>
+        <div class="panel mode-play">
+          <div class="meta" id="modeMeta"></div>
+          <div class="prompt" id="modePrompt"></div>
+          <div class="timer" hidden="" id="modeTimer">
+            <span id="modeTimeText"> </span>
+            <div class="bar">
+              <div class="fill" id="modeTimeFill"></div>
+            </div>
+          </div>
+          <div id="modeBoard"></div>
+          <div aria-live="polite" class="feedback" id="modeFeedback"></div>
+          <div class="actions">
+            <button class="primary" hidden="" id="modeNext" type="button">Pokračovat ➜</button>
+          </div>
+        </div>
+      </section>
+      <section class="screen" hidden="" id="gameScreen">
+        <div class="actions">
+          <button aria-pressed="true" class="secondary" id="soundToggle" type="button">
+            🔊 Zvuky zapnuté
+          </button>
+          <button class="secondary" id="settings" type="button">⚙️ Nastavení</button>
+          <button class="secondary" id="newGame" type="button">🔄 Nová hra</button>
+        </div>
+        <div class="scores" id="scores"></div>
+        <div aria-live="polite" class="ranking" id="ranking"></div>
+        <div class="panel">
+          <div class="meta" id="meta"></div>
+          <div class="review-tag" hidden="" id="reviewTag">🧠 Opakování slovesa</div>
+          <div class="pronunciation-bar" id="pronunciationBar">
+            <span> 🔊 Výslovnost po odpovědi: </span>
+            <button id="sayBase" type="button">1. tvar</button>
+            <button id="sayPast" type="button">2. tvar</button>
+            <button id="sayParticiple" type="button">3. tvar</button>
+            <button id="sayAll" type="button">▶ Všechny tvary</button>
+          </div>
+          <div class="special" hidden="" id="special"></div>
+          <div class="joker-bar" id="jokerBar">
+            <button class="joker-btn" id="jokerHint" type="button">💡 Nápověda (1×)</button>
+            <button class="joker-btn" id="jokerTime" type="button">⏱️ Čas navíc (1×)</button>
+          </div>
+          <div aria-live="polite" class="joker-info" hidden="" id="jokerInfo"></div>
+          <div aria-live="polite" class="wheel-badge" hidden="" id="wheelBadge">
+            <span> 🎡 VYLOSOVÁNO </span>
+            <strong id="wheelBadgePoints"> 0 bodů </strong>
+          </div>
+          <div class="timer" id="timer">
+            <span id="timeText"> </span>
+            <div class="bar">
+              <div class="fill" id="fill"></div>
+            </div>
+          </div>
+          <div class="prompt" id="prompt"></div>
+          <div id="task"></div>
+          <div aria-live="polite" class="feedback" id="feedback"></div>
+          <div class="actions">
+            <button class="primary" id="check">Zkontrolovat</button>
+            <button class="primary" hidden="" id="next">Další tým ➜</button>
+            <button class="secondary" id="reveal">Ukázat řešení (0 bodů)</button>
+          </div>
+        </div>
+        <div class="footer" id="progress"></div>
+        <div class="review-actions" hidden="" id="reviewActions">
+          <button class="primary" id="practiceMistakes" type="button">
+            🧠 Procvičit chybná slovesa (bez bodů)
+          </button>
+          <button class="secondary" hidden="" id="backResults" type="button">🏆 Zpět na výsledky</button>
+        </div>
+      </section>
+      <section aria-label="Nastavení Slovesné arény" class="screen" hidden="" id="arenaSetupScreen">
+        <div class="arena-toolbar actions">
+          <button class="secondary" id="arenaSetupBack" type="button">← Zpět na výběr her</button>
+        </div>
+        <div class="panel arena-setup-panel">
+          <div class="arena-setup-title">
+            <span aria-hidden="true">⚔️</span>
+            <div>
+              <h2>Slovesná aréna</h2>
+              <p>Rychlý souboj dvou hráčů na jednom dotykovém panelu.</p>
+            </div>
+          </div>
+          <div class="arena-setup-grid">
+            <label>
+              🔵 Jméno levého hráče
+              <input id="arenaBlueName" maxlength="24" value="Modrý" />
+            </label>
+            <label>
+              🔴 Jméno pravého hráče
+              <input id="arenaRedName" maxlength="24" value="Červený" />
+            </label>
+            <label>
+              Počet kol
+              <select id="arenaRounds">
+                <option value="5">5 kol</option>
+                <option selected="" value="10">10 kol</option>
+                <option value="15">15 kol</option>
+                <option value="20">20 kol</option>
+              </select>
+            </label>
+            <label>
+              Čas na otázku
+              <select id="arenaTime">
+                <option value="10">10 sekund</option>
+                <option selected="" value="15">15 sekund</option>
+                <option value="20">20 sekund</option>
+                <option value="30">30 sekund</option>
+              </select>
+            </label>
+            <label>
+              Obtížnost
+              <select id="arenaDifficulty">
+                <option value="easy">Lehká</option>
+                <option value="normal">Střední</option>
+                <option value="hard">Těžká</option>
+                <option selected="" value="mixed">Smíšená</option>
+              </select>
+            </label>
+            <label>
+              Bodování
+              <select id="arenaScoring">
+                <option value="classic">Klasické</option>
+                <option selected="" value="speed">Rychlostní</option>
+              </select>
+            </label>
+            <label>
+              Zvuky
+              <select id="arenaSound">
+                <option selected="" value="on">Zapnuté</option>
+                <option value="off">Vypnuté</option>
+              </select>
+            </label>
+            <label>
+              Zobrazení pro třídu
+              <select id="arenaSpectator">
+                <option selected="" value="on">Divácká aréna</option>
+                <option value="off">Kompaktní</option>
+              </select>
+            </label>
+          </div>
+          <p aria-live="polite" class="arena-availability" id="arenaAvailability"></p>
+          <div class="actions">
+            <button class="primary arena-start" id="arenaStart" type="button">⚔️ Vstoupit do arény</button>
+          </div>
+          <p class="arena-orientation-note">Nejlépe funguje na šířku. Oba hráči mají vlastní nezávislá tlačítka odpovědí.</p>
+        </div>
+      </section>
+      <section aria-label="Slovesná aréna" class="screen arena-screen" hidden="" id="arenaScreen">
+        <div class="arena-toolbar actions">
+          <button class="secondary" id="arenaBack" type="button">⚙️ Nastavení arény</button>
+          <button class="secondary" id="arenaRestart" type="button">🔄 Nový souboj</button>
+          <button class="secondary" id="arenaPause" type="button">⏸️ Pauza</button>
+        </div>
+        <div class="panel arena-head">
+          <div>
+            <h2>⚔️ Slovesná aréna</h2>
+            <div class="arena-round" id="arenaRound">Připraveno</div>
+          </div>
+          <div aria-live="assertive" class="arena-countdown" id="arenaCountdown"></div>
+          <div class="arena-clock" id="arenaTimer">
+            <strong id="arenaTimeText">15,0 s</strong>
+            <div class="bar"><div class="fill" id="arenaTimeFill"></div></div>
+          </div>
+        </div>
+        <div class="arena-progress" aria-hidden="true"><div id="arenaProgressFill"></div></div>
+        <div class="arena-duel" id="arenaDuel">
+          <article class="arena-player arena-blue" id="arenaBluePanel">
+            <div class="arena-player-head">
+              <h3 id="arenaBlueLabel">🔵 Modrý</h3>
+              <strong><span id="arenaBlueScore">0</span> bodů</strong>
+            </div>
+            <div class="arena-question" id="arenaBlueQuestion"></div>
+            <div class="arena-answers" id="arenaBlueAnswers"></div>
+            <div aria-live="polite" class="arena-player-status" id="arenaBlueStatus">Čeká na otázku…</div>
+          </article>
+          <article class="arena-player arena-red" id="arenaRedPanel">
+            <div class="arena-player-head">
+              <h3 id="arenaRedLabel">🔴 Červený</h3>
+              <strong><span id="arenaRedScore">0</span> bodů</strong>
+            </div>
+            <div class="arena-question" id="arenaRedQuestion"></div>
+            <div class="arena-answers" id="arenaRedAnswers"></div>
+            <div aria-live="polite" class="arena-player-status" id="arenaRedStatus">Čeká na otázku…</div>
+          </article>
+        </div>
+        <div aria-live="polite" class="panel arena-result" hidden="" id="arenaResult"></div>
+        <div class="actions arena-next-actions">
+          <button class="primary" hidden="" id="arenaNext" type="button">Další kolo ➜</button>
+          <button class="primary" hidden="" id="arenaShootout" type="button">⚔️ Spustit rozstřel</button>
+        </div>
+        <div aria-modal="true" class="arena-pause-overlay" hidden="" id="arenaPauseOverlay" role="dialog">
+          <div class="panel">
+            <div class="arena-pause-icon">⏸️</div>
+            <h2>Aréna je pozastavena</h2>
+            <p>Otázka a odpovědi jsou dočasně skryté.</p>
+            <button class="primary" id="arenaResume" type="button">▶ Pokračovat</button>
+          </div>
+        </div>
+      </section>
+      <section aria-label="Slovesný turnaj" class="screen" hidden="" id="tournamentScreen">
+        <div class="tournament-toolbar actions">
+          <button class="secondary" id="tournamentBack" type="button">⚙️ Nastavení</button>
+          <button class="secondary" id="tournamentRestart" type="button">🔄 Nový turnaj</button>
+        </div>
+        <div class="tournament-head panel">
+          <div>
+            <h2>🏆 Slovesný turnaj</h2>
+            <div class="tournament-round" id="tournamentRound">Kolo 1</div>
+          </div>
+          <div aria-live="polite" class="tournament-banner" id="tournamentBanner"></div>
+          <div class="tournament-clock" hidden="" id="tournamentTimer">
+            <strong id="tournamentTimeText"> 20 s </strong>
+            <div class="bar">
+              <div class="fill" id="tournamentTimeFill"></div>
+            </div>
+          </div>
+        </div>
+        <div aria-label="Průběžné skóre" class="tournament-scores" id="tournamentScores"></div>
+        <div class="tournament-game panel">
+          <div class="tournament-active" id="tournamentActive"></div>
+          <div class="prompt" id="tournamentPrompt"></div>
+          <div class="tournament-answers" id="tournamentAnswers"></div>
+          <div aria-live="polite" class="feedback" id="tournamentFeedback"></div>
+          <div class="tournament-jokers" id="tournamentJokers">
+            <button class="joker-btn" id="tournamentFreeze" type="button">🧊 Zastavení času</button>
+            <button class="joker-btn" id="tournamentFifty" type="button">✂️ Půl na půl</button>
+          </div>
+          <div class="actions">
+            <button class="primary" hidden="" id="tournamentNext" type="button">Pokračovat ➜</button>
+          </div>
+        </div>
+      </section>
+      <section
+        aria-labelledby="mysteryTitle"
+        aria-modal="true"
+        class="mystery-overlay"
+        hidden=""
+        id="mysteryOverlay"
+        role="dialog"
+      >
+        <div class="mystery-panel">
+          <h2 id="mysteryTitle">🎁 Tajemné krabičky</h2>
+          <p id="mysteryTeam">Vyber jednu krabičku!</p>
+          <div class="mystery-boxes" id="mysteryBoxes">
+            <button class="mystery-box" data-box="0" type="button">
+              🎁
+              <span> Krabička A </span>
+            </button>
+            <button class="mystery-box" data-box="1" type="button">
+              🎁
+              <span> Krabička B </span>
+            </button>
+            <button class="mystery-box" data-box="2" type="button">
+              🎁
+              <span> Krabička C </span>
+            </button>
+          </div>
+          <div aria-live="polite" class="mystery-result" id="mysteryResult"></div>
+          <button class="primary" hidden="" id="mysteryContinue" type="button">Pokračovat k otázce ➜</button>
+        </div>
+      </section>
+      <section
+        aria-labelledby="wheelTitle"
+        aria-modal="true"
+        class="wheel-overlay"
+        hidden=""
+        id="wheelOverlay"
+        role="dialog"
+      >
+        <div class="wheel-panel">
+          <h2 id="wheelTitle">🎡 Kolo štěstí!</h2>
+          <p id="wheelTeam"></p>
+          <div class="wheel-wrap">
+            <div aria-hidden="true" class="wheel-pointer">▼</div>
+            <div class="wheel-disc" id="wheelDisc">
+              <div class="wheel-hub"></div>
+            </div>
+          </div>
+          <div aria-live="polite" class="wheel-result" id="wheelResult">
+            Roztoč kolo a zjisti hodnotu otázky!
+          </div>
+          <div class="actions" style="justify-content: center">
+            <button class="primary" id="spinWheel" type="button">🎡 Roztočit kolo</button>
+            <button class="secondary" hidden="" id="wheelContinue" type="button">
+              Pokračovat k otázce ➜
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <section
+      aria-describedby="modeHelpText"
+      aria-labelledby="modeHelpTitle"
+      aria-modal="true"
+      class="mode-help-overlay"
+      hidden
+      id="modeHelpOverlay"
+      role="dialog"
+    >
+      <div class="mode-help-dialog" id="modeHelpDialog" tabindex="-1">
+        <button aria-label="Zavřít vysvětlení" class="mode-help-close" id="modeHelpClose" type="button">✕</button>
+        <div aria-hidden="true" class="mode-help-icon" id="modeHelpIcon">🏆</div>
+        <h2 id="modeHelpTitle">Týmová soutěž</h2>
+        <p id="modeHelpText">Týmy se střídají v otázkách na nepravidelná slovesa.</p>
+        <ul class="mode-help-points" id="modeHelpPoints"></ul>
+        <div class="actions">
+          <button class="primary" id="modeHelpConfirm" type="button">Rozumím, pokračovat v nastavení</button>
+        </div>
+      </div>
+    </section>
+    <section
+      aria-describedby="evaluationText"
+      aria-labelledby="evaluationTitle"
+      aria-modal="true"
+      class="evaluation-overlay"
+      hidden
+      id="evaluationOverlay"
+      role="dialog"
+    >
+      <div class="evaluation-dialog neutral" id="evaluationDialog" tabindex="-1">
+        <div aria-hidden="true" class="evaluation-icon" id="evaluationIcon">💡</div>
+        <div class="evaluation-team" id="evaluationTeam"></div>
+        <h2 class="evaluation-title" id="evaluationTitle">Vyhodnocení</h2>
+        <p class="evaluation-answer" hidden id="evaluationAnswer"></p>
+        <div class="evaluation-details" hidden id="evaluationDetails"></div>
+        <p class="evaluation-text" id="evaluationText"></p>
+        <button class="primary evaluation-continue" id="evaluationContinue" type="button">Pokračovat ➜</button>
+      </div>
+    </section>
+    <script src="js/data.js"></script>
+    <script src="js/audio-data.js"></script>
+    <script src="js/active-responder.js"></script>
+    <script src="js/evaluation-modal.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/mode-help.js"></script>
+    <script src="js/tournament.js"></script>
+    <script src="js/arena-timer.js"></script>
+    <script src="js/arena-scoring.js"></script>
+    <script src="js/arena.js"></script>
+  </body>
+</html>

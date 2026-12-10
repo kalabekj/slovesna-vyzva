@@ -1,0 +1,202 @@
+/* Přístupná vyskakovací nápověda k pěti herním režimům. */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Karta režimu pouze vybírá hru; samostatná ikona otevírá nápovědu. */
+.mode-choice {
+  position: relative;
+  min-width: 0;
+}
+
+.mode-choice .mode-card {
+  width: 100%;
+  height: 100%;
+  padding-right: 34px;
+}
+
+.mode-info {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 2;
+  display: grid;
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  min-height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 2px solid #8bb8df;
+  border-radius: 50%;
+  background: #f4f9ff;
+  color: #245b8c;
+  box-shadow: 0 2px 0 #709cc2;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.mode-info:hover {
+  background: #ddecfb;
+}
+
+.mode-info:focus-visible {
+  outline: 4px solid #297ec1;
+  outline-offset: 2px;
+}
+
+.mode-help-overlay[hidden] {
+  display: none !important;
+}
+
+.mode-help-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 28px);
+  background: rgba(23, 36, 59, 0.82);
+}
+
+.mode-help-dialog {
+  position: relative;
+  width: min(640px, 100%);
+  max-height: min(88dvh, 720px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(22px, 4vw, 38px);
+  border: 4px solid #ffd25c;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.34);
+  text-align: center;
+}
+
+.mode-help-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  padding: 0;
+  border-radius: 50%;
+  background: #eef3fc;
+  color: #344a65;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.mode-help-icon {
+  margin: 0 0 8px;
+  font-size: clamp(52px, 10vh, 84px);
+  line-height: 1;
+}
+
+.mode-help-dialog h2 {
+  margin: 0 48px 10px;
+  color: #263d59;
+  font-size: clamp(25px, 4vh, 38px);
+}
+
+.mode-help-dialog > p {
+  max-width: 540px;
+  margin: 0 auto 14px;
+  color: #3e526a;
+  font-size: clamp(17px, 2.5vh, 23px);
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.mode-help-points {
+  display: grid;
+  max-width: 540px;
+  margin: 0 auto 18px;
+  padding: 0;
+  gap: 9px;
+  list-style: none;
+  text-align: left;
+}
+
+.mode-help-points li {
+  position: relative;
+  padding: 10px 12px 10px 44px;
+  border-radius: 14px;
+  background: #eef7ff;
+  color: #263d59;
+  font-size: clamp(15px, 2.1vh, 20px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.mode-help-points li::before {
+  position: absolute;
+  top: 9px;
+  left: 15px;
+  color: #198754;
+  content: '✓';
+  font-size: 1.15em;
+  font-weight: 950;
+}
+
+.mode-help-dialog .actions {
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.mode-help-dialog .actions button {
+  min-height: 52px;
+}
+
+@media (max-width: 430px) {
+  .mode-choice .mode-card {
+    padding-right: 31px;
+  }
+
+  .mode-info {
+    width: 31px;
+    min-width: 31px;
+    height: 31px;
+    min-height: 31px;
+    font-size: 19px;
+  }
+
+  .mode-help-dialog {
+    padding: 22px 14px 16px;
+    border-radius: 20px;
+  }
+
+  .mode-help-dialog h2 {
+    margin-right: 42px;
+    margin-left: 42px;
+  }
+
+  .mode-help-points li {
+    padding: 8px 9px 8px 38px;
+  }
+
+  .mode-help-points li::before {
+    top: 7px;
+    left: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mode-help-dialog {
+    animation: mode-help-in 0.2s ease-out;
+  }
+
+  @keyframes mode-help-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

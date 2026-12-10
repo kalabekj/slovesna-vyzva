@@ -1,0 +1,194 @@
+/* Společné vyskakovací vyhodnocení pro všechny herní režimy. */
+.evaluation-overlay[hidden] {
+  display: none !important;
+}
+
+body.evaluation-open {
+  overflow: hidden;
+}
+
+.evaluation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 2vw, 24px);
+  background: rgba(18, 31, 54, 0.84);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.evaluation-dialog {
+  width: min(94vw, 800px);
+  max-height: min(92dvh, 740px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(17px, 3vw, 32px);
+  border: 5px solid #efbd4d;
+  border-radius: clamp(19px, 3vw, 32px);
+  background: linear-gradient(160deg, #fffefa, #fff7da);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.46);
+  text-align: center;
+  animation: evaluation-in 0.2s ease-out;
+}
+
+.evaluation-dialog.correct {
+  border-color: #42bd78;
+  background: linear-gradient(160deg, #f6fff8, #e9fff1);
+}
+
+.evaluation-dialog.wrong {
+  border-color: #e35d6a;
+  background: linear-gradient(160deg, #fffafa, #fff0f1);
+}
+
+.evaluation-dialog.neutral {
+  border-color: #efbd4d;
+  background: linear-gradient(160deg, #fffefa, #fff7da);
+}
+
+.evaluation-icon {
+  margin-bottom: 3px;
+  font-size: clamp(44px, 8vh, 78px);
+  line-height: 1;
+}
+
+.evaluation-team {
+  margin: 2px 0 5px;
+  color: #4a5870;
+  font-size: clamp(15px, 2.4vh, 21px);
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.evaluation-title {
+  margin: 0 0 clamp(9px, 1.7vh, 16px);
+  color: #263e55;
+  font-size: clamp(27px, 4.6vh, 46px);
+  line-height: 1.08;
+}
+
+.evaluation-answer {
+  margin: 0 auto 10px;
+  padding: 9px 13px;
+  border: 2px solid rgba(38, 62, 85, 0.16);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.75);
+  color: #25364d;
+  font-size: clamp(17px, 2.5vh, 23px);
+  font-weight: 900;
+}
+
+.evaluation-text {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #27394d;
+  font-size: clamp(17px, 2.6vh, 23px);
+  font-weight: 750;
+  line-height: 1.38;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.evaluation-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 13px 0;
+}
+
+.evaluation-result-card {
+  padding: 11px;
+  border: 3px solid #c9cfda;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #27394d;
+  text-align: left;
+}
+
+.evaluation-result-card.correct {
+  border-color: #42bd78;
+  background: #effff4;
+}
+
+.evaluation-result-card.wrong {
+  border-color: #e35d6a;
+  background: #fff2f3;
+}
+
+.evaluation-result-card.neutral {
+  border-color: #efbd4d;
+  background: #fff9e6;
+}
+
+.evaluation-result-card strong,
+.evaluation-result-card span {
+  display: block;
+}
+
+.evaluation-result-card strong {
+  margin-bottom: 4px;
+  font-size: clamp(17px, 2.3vh, 21px);
+}
+
+.evaluation-result-card span {
+  font-size: clamp(15px, 2vh, 18px);
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.evaluation-continue {
+  min-width: min(100%, 330px);
+  min-height: 58px;
+  margin-top: clamp(15px, 2.5vh, 23px);
+  padding: 13px 22px;
+  font-size: clamp(19px, 3vh, 25px);
+}
+
+@keyframes evaluation-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 620px) {
+  .evaluation-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 700px) {
+  .evaluation-dialog {
+    padding: 13px 20px;
+  }
+
+  .evaluation-icon {
+    font-size: 42px;
+  }
+
+  .evaluation-title {
+    font-size: 29px;
+  }
+
+  .evaluation-details {
+    margin: 8px 0;
+  }
+
+  .evaluation-continue {
+    min-height: 52px;
+    margin-top: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evaluation-dialog {
+    animation: none;
+  }
+}
