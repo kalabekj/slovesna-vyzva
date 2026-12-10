@@ -28,11 +28,34 @@ def assert_active(page, selector, expected):
     assert count == expected, f"{selector}: očekáváno {expected} aktivních, nalezeno {count}"
 
 
+def tournament_turn_sequence(page, team_count, turns):
+    """Vrátí pořadí týmů přes hranici kol Turnaje."""
+    choose(page, "tournament")
+    page.locator("#teamCount").select_option(str(team_count))
+    page.locator("#tournamentRounds").select_option("5")
+    for index in range(team_count):
+        page.locator(f"#name{index}").fill(f"Tým {index + 1}")
+    page.locator("#start").click()
+
+    sequence = []
+    for turn in range(turns):
+        active_text = page.locator("#tournamentActive").inner_text()
+        sequence.append(active_text.split("Na tahu: ", 1)[1])
+        if turn == turns - 1:
+            break
+        page.locator("#tournamentAnswers .tournament-answer").first.click()
+        assert page.locator("#evaluationOverlay").is_visible()
+        page.locator("#evaluationContinue").click()
+    return sequence
+
+
 def main():
     checks = 0
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True, executable_path=EDGE, args=["--allow-file-access-from-files"])
-
+        browser = p.chromium.launch(
+    headless=True,
+    args=["--allow-file-access-from-files"]
+)
         # Kompaktní úvod ve dvou běžných rozlišeních.
         for viewport in ((1024, 768), (1280, 720)):
             page, errors, external = open_page(browser, viewport)
@@ -159,6 +182,24 @@ def main():
         assert not errors and not external
         checks += 8
         page.close()
+
+        # Regrese střídání Turnaje na hranici kol.
+        # Dva týmy se musí střídat bez opakování; pro 3–4 týmy zůstává
+        # zachovaná dosavadní rotace začínajícího týmu v dalším kole.
+        tournament_sequences = {
+            2: ["Tým 1", "Tým 2", "Tým 1", "Tým 2", "Tým 1", "Tým 2", "Tým 1", "Tým 2", "Tým 1", "Tým 2"],
+            3: ["Tým 1", "Tým 2", "Tým 3", "Tým 2", "Tým 3", "Tým 1"],
+            4: ["Tým 1", "Tým 2", "Tým 3", "Tým 4", "Tým 2", "Tým 3", "Tým 4", "Tým 1"],
+        }
+        for team_count, expected in tournament_sequences.items():
+            page, errors, external = open_page(browser)
+            actual = tournament_turn_sequence(page, team_count, len(expected))
+            assert actual == expected, f"Turnaj pro {team_count} týmy: {actual} != {expected}"
+            if team_count == 2:
+                assert all(first != second for first, second in zip(actual, actual[1:])), actual
+            assert not errors and not external
+            checks += len(expected) + 2
+            page.close()
 
         # Aréna – oba odpovídají, po odpovědi jednoho zůstává zvýrazněn druhý.
         page, errors, external = open_page(browser)
