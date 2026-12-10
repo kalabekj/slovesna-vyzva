@@ -455,7 +455,10 @@
     }
     state.orderIndex = 0;
     state.round += 1;
-    rotateOrder();
+    // U dvou týmů by otočení [0, 1] na [1, 0] způsobilo, že tým,
+    // který uzavřel předchozí kolo, začne i kolo následující.
+    // Pro 3–4 týmy zachováváme dosavadní rotaci začínajícího týmu.
+    if (state.order.length > 2) rotateOrder();
     if (state.round > state.totalRounds) finishTournament();
     else startTurn();
   }

@@ -1,12 +1,12 @@
 # Testování verze 2.4.1
 
-Datum automatizovaných kontrol: 9. 12. 2026  
+Datum automatizovaných kontrol: 10. 12. 2026  
 Prohlížeč automatizace: Microsoft Edge, headless režim  
 Způsob spuštění: přímo přes `file://`
 
 ## Výsledek
 
-- **107 z 107 prohlížečových a funkčních kontrol úspěšných**;
+- **137 ze 137 prohlížečových a funkčních kontrol úspěšných**;
 - syntaktická kontrola všech **10 JavaScriptových souborů** úspěšná;
 - **166 jedinečných HTML ID**, bez duplicit;
 - všechny lokální odkazy na CSS, JavaScript a obrázky jsou platné;
@@ -55,6 +55,13 @@ Způsob spuštění: přímo přes `file://`
 - Turnaj zobrazí aktivní tým a čtyři možnosti;
 - Aréna otevře vlastní nastavení, spustí odpočet a zachová nezávislé odpovídání;
 - všechny režimy zůstávají v jednom modulárním offline projektu.
+
+### Regresní test střídání Turnaje
+
+- pro dva týmy ověřeno deset po sobě jdoucích tahů přes pět kol: `1 → 2 → 1 → 2 → 1 → 2 → 1 → 2 → 1 → 2`;
+- žádný tým se při dvou týmech nedostane na řadu dvakrát za sebou ani na hranici kol;
+- pro tři týmy zůstává zachovaná rotace začínajícího týmu: `1 → 2 → 3 → 2 → 3 → 1`;
+- pro čtyři týmy zůstává zachovaná rotace začínajícího týmu: `1 → 2 → 3 → 4 → 2 → 3 → 4 → 1`.
 
 ### Vyskakovací vyhodnocení
 
