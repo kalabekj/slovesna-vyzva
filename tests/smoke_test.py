@@ -8,14 +8,15 @@ URL = (ROOT / "index.html").as_uri()
 EDGE = "/usr/bin/microsoft-edge"
 
 
-def open_page(browser, viewport=(1280, 720)):
+def open_page(browser, viewport=(1280, 720), theme=None):
     page = browser.new_page(viewport={"width": viewport[0], "height": viewport[1]})
     errors = []
     external = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("console", lambda message: errors.append(message.text) if message.type == "error" else None)
     page.on("request", lambda request: external.append(request.url) if request.url.startswith(("http://", "https://")) else None)
-    page.goto(URL, wait_until="load")
+    target = URL if theme is None else f"{URL}?theme={theme}"
+    page.goto(target, wait_until="load")
     return page, errors, external
 
 
@@ -53,9 +54,20 @@ def main():
     checks = 0
     with sync_playwright() as p:
         browser = p.chromium.launch(
-    headless=True,
-    args=["--allow-file-access-from-files"]
-)
+            headless=True,
+            args=["--allow-file-access-from-files"]
+        )
+        # Náhled a ruční vypnutí vánočního motivu.
+        page, errors, external = open_page(browser, theme="christmas")
+        assert page.locator("html").evaluate("el => el.classList.contains('christmas-theme')")
+        assert not errors and not external
+        page.close()
+        page, errors, external = open_page(browser, theme="classic")
+        assert not page.locator("html").evaluate("el => el.classList.contains('christmas-theme')")
+        assert not errors and not external
+        page.close()
+        checks += 4
+
         # Kompaktní úvod ve dvou běžných rozlišeních.
         for viewport in ((1024, 768), (1280, 720)):
             page, errors, external = open_page(browser, viewport)

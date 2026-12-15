@@ -69,12 +69,14 @@ Slovesna_vyzva_4_5a_OFFLINE_v2.4.1/
 │   ├── arena.css
 │   ├── evaluation-modal.css
 │   ├── mode-help.css
+│   ├── christmas.css
 │   └── v24.css
 ├── js/
 │   ├── data.js
 │   ├── audio-data.js
 │   ├── active-responder.js
 │   ├── evaluation-modal.js
+│   ├── christmas-theme.js
 │   ├── app.js
 │   ├── mode-help.js
 │   ├── tournament.js
@@ -99,6 +101,12 @@ Slovesna_vyzva_4_5a_OFFLINE_v2.4.1/
 ## Offline provoz a soukromí
 
 Aplikace nepoužívá CDN, externí API ani online fonty. Nevyžaduje registraci, neposílá jména žáků na server a při testu nevytvořila žádný externí síťový požadavek.
+
+## Vánoční vzhled
+
+Vánoční motiv se od 1. do 26. prosince zapne automaticky podle místního data v prohlížeči.
+Náhled je možné otevřít kdykoli přidáním `?theme=christmas` za cestu k `index.html`.
+Ruční vypnutí náhledu je možné parametrem `?theme=classic`.
 
 ## Další vývoj
 

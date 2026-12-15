@@ -1,0 +1,94 @@
+/* Vánoční vzhled: aktivní automaticky 1.–26. prosince. */
+html.christmas-theme body {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 28%, rgba(255, 255, 255, 0.75) 0 2px, transparent 3px),
+    linear-gradient(145deg, #fffaf2 0%, #eef7ef 55%, #fff6f4 100%);
+  background-size: 46px 46px, 58px 58px, auto;
+  color: #26382e;
+}
+
+html.christmas-theme body::before {
+  content: "";
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    #b91c1c 0 18px,
+    #fff 18px 24px,
+    #287a4b 24px 42px,
+    #fff 42px 48px
+  );
+  box-shadow: 0 2px 5px rgba(80, 35, 35, 0.18);
+}
+
+html.christmas-theme header {
+  border-bottom: 2px solid rgba(185, 28, 28, 0.15);
+  padding-bottom: 5px;
+}
+
+html.christmas-theme h1 {
+  color: #b91c1c;
+  text-shadow: 0 2px 0 #fff;
+}
+
+html.christmas-theme h1::before {
+  content: "🎄 ";
+}
+
+html.christmas-theme .panel,
+html.christmas-theme .tournament-head,
+html.christmas-theme .tournament-game,
+html.christmas-theme .arena-head,
+html.christmas-theme .arena-result {
+  border-color: #287a4b;
+  box-shadow: 0 5px 0 #e7c96a, 0 10px 20px rgba(35, 90, 57, 0.08);
+}
+
+html.christmas-theme button.primary,
+html.christmas-theme .evaluation-continue,
+html.christmas-theme .arena-start {
+  background: #287a4b;
+  color: #fff;
+  box-shadow: 0 4px 0 #175a35;
+}
+
+html.christmas-theme button.secondary {
+  background: #fff1ed;
+  color: #7a2630;
+  border: 2px solid #efbbb0;
+}
+
+html.christmas-theme #setupScreen .mode-card.active {
+  border-color: #b91c1c;
+  background: linear-gradient(145deg, #fff7d6, #ffe4b0);
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.16), 0 5px 0 #c69a32;
+}
+
+html.christmas-theme .step-number {
+  background: #287a4b;
+  box-shadow: 0 3px 0 #175a35;
+}
+
+html.christmas-theme .team.active,
+html.christmas-theme .tournament-score.is-answering,
+html.christmas-theme .arena-player.is-answering {
+  outline-color: #d4ad34;
+}
+
+html.christmas-theme input,
+html.christmas-theme select {
+  border-color: #91b99d;
+}
+
+html.christmas-theme .timer,
+html.christmas-theme .tournament-clock,
+html.christmas-theme .arena-clock {
+  background: #fff1c9;
+  border: 2px solid #e1c36f;
+}
